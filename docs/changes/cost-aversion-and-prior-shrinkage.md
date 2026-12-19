@@ -16,3 +16,16 @@ Evidence on the 32 public samples (in-sample, direction only): head Sharpe 6.70 
 trading costs is +0.081. Each half alone is also positive on the samples (cost aversion +0.046, shrinkage
 +0.018) and passes the doubled-cost check. The sample gain is well below the desk margin, so this is a
 robustness bet on fresh paths, not a claim the samples prove it.
+
+## Fix after the desk check (gross floor)
+
+The desk refused the first head: mean gross exposure 0.4942 against the 0.5 floor (invested 98.88%, fine).
+The two changes above both shrink the book, so this fix gives some size back where it costs least:
+`AVERSION` in `strategy/joint-book.js` 38 → 26, lowering the joint book's risk aversion so it holds a
+larger position for the same signal, without touching the cost pricing or the prior shrinkage.
+
+On the 32 public samples the fixed version reads: Sharpe 6.76 (head 6.70), paired gain +0.064
+(SE 0.070, correlation 0.9974), mean gross 0.575 (first head 0.528 on samples, desk-measured 0.4942 on
+fresh paths), invested 99.4%, turnover 0.0031/h, gain at twice the trading costs +0.113. The sample gain
+is essentially unchanged from before the fix while gross rises by about 0.047, which should clear the
+floor with margin on fresh paths.
